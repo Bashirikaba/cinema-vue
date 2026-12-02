@@ -1,31 +1,38 @@
 <script setup lang="ts">
+import type { Movie, Session } from '@/api/types.ts';
 import SessionCard from '../session/SessionCard.vue';
+import { useDictionariesStore } from '@/stores/dictionariesStore.ts';
+interface MovieCardProps {
+    movie: Movie
+}
 
+const props = defineProps<MovieCardProps>()
+const dictionaries = useDictionariesStore()
+
+const ageRating = dictionaries.getAgeRatingById(props.movie.ageRatingId)?.name
+const genre = dictionaries.getGenreById(props.movie.genreId)?.name
+const director = dictionaries.getDirectorById(props.movie.directorId)?.name
 </script>
 <template>
     <div>
         <div class="d-flex gap-3">
             <div class="w-25">
-                <img class="mx-auto object-fit-cover w-100" src="/uploads/posters/inception.webp" alt="Начало">
+                <img class="mx-auto object-fit-cover w-100" :src="movie.posterUrl" :alt="movie.title">
             </div>
             <div class="w-75 d-flex flex-column gap-2">
-                <p class="lh-1 mb-0 text-uppercase fw-bolder fs-1 text-decoration-none">Начало</p>
-                <p class="mb-0">Вор, крадущий секреты из снов, получает задание внедрить идею в разум бизнесмена. Но чем
-                    глубже он погружается, тем сильнее рискует потерять связь с реальностью.</p>
+                <p class="lh-1 mb-0 text-uppercase fw-bolder fs-1 text-decoration-none">{{ movie.title }}</p>
+                <p class="mb-0">{{ movie.synopsis }}</p>
                 <div class="d-flex gap-3">
                     <p class="mb-0">
-                        <span>12+</span>
+                        <span>{{ ageRating }}</span>
                         <span class="divider-dot"></span>
-                        <span>Фантастика</span>
+                        <span>{{ genre }}</span>
                         <span class="divider-dot"></span>
-                        <span>Режиссер</span>
+                        <span>{{ director }}</span>
                     </p>
                 </div>
                 <div class="d-flex gap-3 overflow-x-scroll scroll-hidden mt-auto">
-                    <session-card></session-card>
-                    <session-card></session-card>
-                    <session-card></session-card>
-                    <session-card></session-card>
+                    <session-card v-for="session in movie.sessions" :key="session.id" :session="session"></session-card>
                 </div>
             </div>
         </div>
