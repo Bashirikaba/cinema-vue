@@ -1,38 +1,21 @@
 import { api, handleApiError } from "./client";
-import { AGE_RATINGS } from "./constants";
 import {
-    Movie,
-    MovieListItem,
+    EntitiesEnum,
+    type Movie,
 } from "./types";
-
-const MOVIES = "/movies";
-const GENRES = "/genres";
-const DIRECTORS = "/directors";
-const ACTORS = "/actors";
 
 export async function getMovies(): Promise<Movie[]> {
     try {
-        const { data } = await api.get<Movie[]>(MOVIES);
+        const { data } = await api.get<Movie[]>(`${EntitiesEnum.movies}?_embed=${EntitiesEnum.sessions}`);
         return data;
     } catch (error) {
         handleApiError(error, "getMovies");
     }
 }
 
-export async function getMovieList(): Promise<MovieListItem[]> {
-    try {
-        const { data } = await api.get<MovieListItem[]>(MOVIES, {
-            params: { fields: "id,title,genreId,directorId,posterUrl" },
-        });
-        return data;
-    } catch (error) {
-        handleApiError(error, "getMovieList");
-    }
-}
-
 export async function getMovieById(id: string): Promise<Movie> {
     try {
-        const { data } = await api.get<Movie>(`${MOVIES}/${id}`);
+        const { data } = await api.get<Movie>(`${EntitiesEnum.movies}/${id}`);
         return data;
     } catch (error) {
         handleApiError(error, "getMovieById");
@@ -41,7 +24,7 @@ export async function getMovieById(id: string): Promise<Movie> {
 
 export async function getMoviesByGenre(genreId: string): Promise<Movie[]> {
     try {
-        const { data } = await api.get<Movie[]>(`${GENRES}/${genreId}/movies`);
+        const { data } = await api.get<Movie[]>(`${EntitiesEnum.genres}/${genreId}/${EntitiesEnum.movies}`);
         return data;
     } catch (error) {
         handleApiError(error, "getMoviesByGenre");
@@ -50,7 +33,7 @@ export async function getMoviesByGenre(genreId: string): Promise<Movie[]> {
 
 export async function getMoviesByDirector(directorId: string): Promise<Movie[]> {
     try {
-        const { data } = await api.get<Movie[]>(`${DIRECTORS}/${directorId}/movies`);
+        const { data } = await api.get<Movie[]>(`${EntitiesEnum.directors}/${directorId}/${EntitiesEnum.movies}`);
         return data;
     } catch (error) {
         handleApiError(error, "getMoviesByDirector");
@@ -59,7 +42,7 @@ export async function getMoviesByDirector(directorId: string): Promise<Movie[]> 
 
 export async function getMoviesByActor(actorId: string): Promise<Movie[]> {
     try {
-        const { data } = await api.get<Movie[]>(`${ACTORS}/${actorId}/movies`);
+        const { data } = await api.get<Movie[]>(`${EntitiesEnum.actors}/${actorId}/${EntitiesEnum.movies}`);
         return data;
     } catch (error) {
         handleApiError(error, "getMoviesByActor");
@@ -68,7 +51,7 @@ export async function getMoviesByActor(actorId: string): Promise<Movie[]> {
 
 export async function getMoviesByAgeRating(ageRatingId: string): Promise<Movie[]> {
     try {
-        const { data } = await api.get<Movie[]>(`${AGE_RATINGS}/${ageRatingId}/movies`);
+        const { data } = await api.get<Movie[]>(`${EntitiesEnum.ageRatings}/${ageRatingId}/${EntitiesEnum.movies}`);
         return data;
     } catch (error) {
         handleApiError(error, "getMoviesByAgeRating");

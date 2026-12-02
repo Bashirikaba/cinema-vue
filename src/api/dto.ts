@@ -1,4 +1,4 @@
-import { Customer, Order, Seat} from "./types";
+import type { Customer, Order, Seat } from "./types";
 
 export interface OrderCreateInput {
     sessionId: string;

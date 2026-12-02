@@ -1,15 +1,12 @@
 import { api, handleApiError } from "./client";
 import {
-    Session,
+    EntitiesEnum,
+    type Session,
 } from "./types";
-
-const SESSIONS = "/sessions";
-const MOVIES = "/movies";
-const HALLS = "/halls";
 
 export async function getSessions(): Promise<Session[]> {
     try {
-        const { data } = await api.get<Session[]>(SESSIONS);
+        const { data } = await api.get<Session[]>(`${EntitiesEnum.sessions}`);
         return data;
     } catch (error) {
         handleApiError(error, "getSessions");
@@ -18,7 +15,7 @@ export async function getSessions(): Promise<Session[]> {
 
 export async function getSessionById(id: string): Promise<Session> {
     try {
-        const { data } = await api.get<Session>(`${SESSIONS}/${id}`);
+        const { data } = await api.get<Session>(`${EntitiesEnum.sessions}/${id}`);
         return data;
     } catch (error) {
         handleApiError(error, "getSessionById");
@@ -27,7 +24,7 @@ export async function getSessionById(id: string): Promise<Session> {
 
 export async function getSessionsByMovie(movieId: string): Promise<Session[]> {
     try {
-        const { data } = await api.get<Session[]>(`${MOVIES}/${movieId}/sessions`);
+        const { data } = await api.get<Session[]>(`${EntitiesEnum.movies}/${movieId}/${EntitiesEnum.sessions}`);
         return data;
     } catch (error) {
         handleApiError(error, "getSessionsByMovie");
@@ -36,7 +33,7 @@ export async function getSessionsByMovie(movieId: string): Promise<Session[]> {
 
 export async function getSessionsByHall(hallId: string): Promise<Session[]> {
     try {
-        const { data } = await api.get<Session[]>(`${HALLS}/${hallId}/sessions`);
+        const { data } = await api.get<Session[]>(`${EntitiesEnum.halls}/${hallId}/${EntitiesEnum.sessions}`);
         return data;
     } catch (error) {
         handleApiError(error, "getSessionsByHall");

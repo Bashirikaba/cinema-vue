@@ -1,7 +1,8 @@
 {
-    "dictionaries": [
-        { "categories": ["standard", "comfort", "premium"] },
-        { "priceMultipliers": [1.0, 1.3, 1.6] }
+    "seatCategories": [
+        { "id": "1", "name": "standart", "priceMiltiplier": 1.0 },
+        { "id": "2", "name": "comfort", "priceMiltiplier": 1.4 },
+        { "id": "3", "name": "premium", "priceMiltiplier": 1.8 }
     ],
 
     "genres": [
@@ -37,7 +38,7 @@
         { "id": "4", "name": "Уэс Андерсон" }
     ],
 
-    "ageRating": [
+    "ageRatings": [
         { "id": "1", "name": "0+" },
         { "id": "2", "name": "6+" },
         { "id": "3", "name": "12+" },
@@ -54,7 +55,7 @@
             "actorIds": ["1", "2", "3"],
             "ageRating": "4",
             "synopsis": "Вор, крадущий секреты из снов, получает задание внедрить идею в разум бизнесмена. Но чем глубже он погружается, тем сильнее рискует потерять связь с реальностью.",
-            "trailerUrl": "https://www.youtube.com/embed/YoHD9XEInc0",
+            "trailerUrl": "public/uploads/trailers/inception.mp4",
             "posterUrl": "public/uploads/posters/inception.webp"
         },
         {
@@ -66,8 +67,8 @@
             "actorIds": ["4", "5", "6"],
             "ageRating": "4",
             "synopsis": "История становления одного из самых известных злодеев комиксов — от неудачливого комика до символа хаоса в Готэме.",
-            "trailerUrl": "https://www.youtube.com/embed/zAGVQLHvwOY",
-            "posterUrl": "https://picsum.photos/seed/joker/300/450"
+            "trailerUrl": "public/uploads/trailers/joker.mp4",
+            "posterUrl": "public/uploads/posters/joker.webp"
         },
         {
             "id": "3",
@@ -78,8 +79,8 @@
             "actorIds": ["7", "8", "9"],
             "ageRating": "3",
             "synopsis": "Группа исследователей отправляется сквозь червоточину в поисках нового дома для человечества, пока Земля становится непригодной для жизни.",
-            "trailerUrl": "https://www.youtube.com/embed/zSWdZVtXT7E",
-            "posterUrl": "https://picsum.photos/seed/interstellar/300/450"
+            "trailerUrl": "public/uploads/trailers/interstellar.mp4",
+            "posterUrl": "public/uploads/posters/interstellar.webp"
         },
         {
             "id": "4",
@@ -90,8 +91,8 @@
             "actorIds": ["10", "11", "12"],
             "ageRating": "3",
             "synopsis": "Юный Пол Атрейдес вместе с семьёй прибывает на пустынную планету Арракис, чтобы взять под контроль добычу спайса — самого ценного вещества во вселенной.",
-            "trailerUrl": "https://www.youtube.com/embed/n9xhJrPXop4",
-            "posterUrl": "https://picsum.photos/seed/dune/300/450"
+            "trailerUrl": "public/uploads/trailers/the_grand_budapest_hotel.mp4",
+            "posterUrl": "public/uploads/posters/the_grand_budapest_hotel.webp"
         },
         {
             "id": "5",
@@ -102,8 +103,8 @@
             "actorIds": ["13", "14", "15"],
             "ageRating": "2",
             "synopsis": "Консьерж легендарного отеля и его верный лобби-бой оказываются втянуты в историю с украденной картиной и семейным наследством.",
-            "trailerUrl": "https://www.youtube.com/embed/1Fg5iWmQjwk",
-            "posterUrl": "https://picsum.photos/seed/grandbudapest/300/450"
+            "trailerUrl": "public/uploads/trailers/inception.mp4",
+            "posterUrl": "public/uploads/posters/inception.webp"
         }
     ],
 

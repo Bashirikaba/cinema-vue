@@ -1,17 +1,15 @@
 import { api, handleApiError } from "./client";
-import { OrderCreateInput } from "./dto";
+import type { OrderCreateInput } from "./dto";
 import {
-    Order,
+    EntitiesEnum,
+    type Order,
 } from "./types";
-
-const ORDERS = "/orders";
-const SESSIONS = "/sessions";
 
 // READ
 
 export async function getOrders(): Promise<Order[]> {
     try {
-        const { data } = await api.get<Order[]>(ORDERS);
+        const { data } = await api.get<Order[]>(`${EntitiesEnum.orders}`);
         return data;
     } catch (error) {
         handleApiError(error, "getOrders");
@@ -20,7 +18,7 @@ export async function getOrders(): Promise<Order[]> {
 
 export async function getOrderById(id: string): Promise<Order> {
     try {
-        const { data } = await api.get<Order>(`${ORDERS}/${id}`);
+        const { data } = await api.get<Order>(`${EntitiesEnum.orders}/${id}`);
         return data;
     } catch (error) {
         handleApiError(error, "getOrderById");
@@ -30,7 +28,7 @@ export async function getOrderById(id: string): Promise<Order> {
 export async function getOrdersBySession(sessionId: string): Promise<Order[]> {
     try {
         const { data } = await api.get<Order[]>(
-            `${SESSIONS}/${sessionId}/orders`,
+            `${EntitiesEnum.sessions}/${sessionId}/${EntitiesEnum.orders}`,
         );
         return data;
     } catch (error) {
@@ -42,7 +40,7 @@ export async function getOrdersBySession(sessionId: string): Promise<Order[]> {
 
 export async function createOrder(input: OrderCreateInput): Promise<Order> {
     try {
-        const { data } = await api.post<Order>(ORDERS, input);
+        const { data } = await api.post<Order>(`${EntitiesEnum.orders}`, input);
         return data;
     } catch (error) {
         handleApiError(error, "createOrder");
@@ -53,7 +51,7 @@ export async function createOrder(input: OrderCreateInput): Promise<Order> {
 
 export async function deleteOrder(id: string): Promise<void> {
     try {
-        await api.delete(`${ORDERS}/${id}`);
+        await api.delete(`${EntitiesEnum.orders}/${id}`);
     } catch (error) {
         handleApiError(error, "deleteOrder");
     }

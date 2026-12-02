@@ -1,13 +1,5 @@
 export type HallGridRow = (number | null)[];
 
-export type Category = "standard" | "comfort" | "premium";
-export type SeatCategoryIndex = 0 | 1 | 2;
-
-export type MovieListItem = Pick<
-    Movie,
-    "id" | "title" | "genreId" | "directorId" | "posterUrl"
->;
-
 export class ApiError extends Error {
     constructor(
         public status: number | undefined,
@@ -19,18 +11,19 @@ export class ApiError extends Error {
     }
 }
 
-export interface Compliance {
+export interface Dictionary {
     id: string;
     name: string;
 }
 
-export type Genre = Compliance;
-export type Director = Compliance;
-export type Actor = Compliance;
-export type AgeRating = Compliance;
+export type Genre = Dictionary;
+export type Director = Dictionary;
+export type Actor = Dictionary;
+export type AgeRating = Dictionary;
 
-export interface CategoryInfo {
-    name: Category;
+export interface SeatCategory {
+    id:string
+    name: string;
     priceMultiplier: number;
 }
 
@@ -40,8 +33,9 @@ export interface Movie {
     genreId: string;
     directorId: string;
     screenwriterIds: number[];
+    sessions: Session[];
     actorIds: number[];
-    ageRating: number
+    ageRating: number;
     synopsis: string;
     trailerUrl: string;
     posterUrl: string;
@@ -59,7 +53,7 @@ export interface Session {
     id: string;
     movieId: string;
     hallId: string;
-    datetime: string; 
+    datetime: string;
     basePrice: number;
 }
 
@@ -72,7 +66,7 @@ export interface Customer {
 export interface Seat {
     row: number;
     seat: number;
-    category: SeatCategoryIndex;
+    category: SeatCategory;
     price: number;
 }
 
@@ -82,5 +76,17 @@ export interface Order {
     seats: Seat[];
     total: number;
     customer: Customer;
-    createdAt: string; 
+    createdAt: string;
+}
+
+export enum EntitiesEnum {
+    movies = "movies",
+    genres = "genres",
+    directors = "directors",
+    actors = "actors",
+    halls = "halls",
+    sessions = "sessions",
+    orders = "orders",
+    ageRatings = "ageRatings",
+    seatCategories = "seatCategories",
 }
