@@ -32,10 +32,10 @@ export interface Movie {
     title: string;
     genreId: string;
     directorId: string;
-    screenwriterIds: number[];
+    screenwriterIds: string[];
     sessions: Session[];
-    actorIds: number[];
-    ageRating: number;
+    actorIds: string[];
+    ageRatingId: string;
     synopsis: string;
     trailerUrl: string;
     posterUrl: string;

@@ -1,5 +1,5 @@
 import { api, handleApiError } from "./client";
-import { EntitiesEnum, type Dictionary, type SeatCategory } from "./types";
+import { EntitiesEnum, type Dictionary, type Hall, type SeatCategory } from "./types";
 
 export async function getDictionary(entity: EntitiesEnum): Promise<Dictionary[]> {
     try {
@@ -16,5 +16,14 @@ export async function getSeatCategories(): Promise<SeatCategory[]> {
         return data;
     } catch (error) {
         handleApiError(error, 'getSeatCategories');
+    }
+}
+
+export async function getHalls(): Promise<Hall[]> {
+    try {
+        const { data } = await api.get<Hall[]>(`${EntitiesEnum.halls}`);
+        return data;
+    } catch (error) {
+        handleApiError(error, 'getHalls');
     }
 }
