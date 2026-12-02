@@ -53,10 +53,10 @@
             "directorId": "1",
             "screenwriterIds": ["1"],
             "actorIds": ["1", "2", "3"],
-            "ageRating": "4",
+            "ageRatingId": "4",
             "synopsis": "Вор, крадущий секреты из снов, получает задание внедрить идею в разум бизнесмена. Но чем глубже он погружается, тем сильнее рискует потерять связь с реальностью.",
-            "trailerUrl": "public/uploads/trailers/inception.mp4",
-            "posterUrl": "public/uploads/posters/inception.webp"
+            "trailerUrl": "/uploads/trailers/inception.mp4",
+            "posterUrl": "/uploads/posters/inception.webp"
         },
         {
             "id": "2",
@@ -65,10 +65,10 @@
             "directorId": "2",
             "screenwriterIds": ["2", "3"],
             "actorIds": ["4", "5", "6"],
-            "ageRating": "4",
+            "ageRatingId": "4",
             "synopsis": "История становления одного из самых известных злодеев комиксов — от неудачливого комика до символа хаоса в Готэме.",
-            "trailerUrl": "public/uploads/trailers/joker.mp4",
-            "posterUrl": "public/uploads/posters/joker.webp"
+            "trailerUrl": "/uploads/trailers/joker.mp4",
+            "posterUrl": "/uploads/posters/joker.webp"
         },
         {
             "id": "3",
@@ -77,10 +77,10 @@
             "directorId": "1",
             "screenwriterIds": ["4", "1"],
             "actorIds": ["7", "8", "9"],
-            "ageRating": "3",
+            "ageRatingId": "3",
             "synopsis": "Группа исследователей отправляется сквозь червоточину в поисках нового дома для человечества, пока Земля становится непригодной для жизни.",
-            "trailerUrl": "public/uploads/trailers/interstellar.mp4",
-            "posterUrl": "public/uploads/posters/interstellar.webp"
+            "trailerUrl": "/uploads/trailers/interstellar.mp4",
+            "posterUrl": "/uploads/posters/interstellar.webp"
         },
         {
             "id": "4",
@@ -89,10 +89,10 @@
             "directorId": "3",
             "screenwriterIds": ["5", "3", "6"],
             "actorIds": ["10", "11", "12"],
-            "ageRating": "3",
+            "ageRatingId": "3",
             "synopsis": "Юный Пол Атрейдес вместе с семьёй прибывает на пустынную планету Арракис, чтобы взять под контроль добычу спайса — самого ценного вещества во вселенной.",
-            "trailerUrl": "public/uploads/trailers/the_grand_budapest_hotel.mp4",
-            "posterUrl": "public/uploads/posters/the_grand_budapest_hotel.webp"
+            "trailerUrl": "/uploads/trailers/the_grand_budapest_hotel.mp4",
+            "posterUrl": "/uploads/posters/the_grand_budapest_hotel.webp"
         },
         {
             "id": "5",
@@ -101,10 +101,10 @@
             "directorId": "4",
             "screenwriterIds": ["4"],
             "actorIds": ["13", "14", "15"],
-            "ageRating": "2",
+            "ageRatingId": "2",
             "synopsis": "Консьерж легендарного отеля и его верный лобби-бой оказываются втянуты в историю с украденной картиной и семейным наследством.",
-            "trailerUrl": "public/uploads/trailers/inception.mp4",
-            "posterUrl": "public/uploads/posters/inception.webp"
+            "trailerUrl": "/uploads/trailers/the_grand_budapest_hotel.mp4",
+            "posterUrl": "/uploads/posters/the_grand_budapest_hotel.webp"
         }
     ],
 
