@@ -19,7 +19,7 @@ export default defineConfig({
     preprocessorOptions: {
         scss: {
             quietDeps: true,
-            silenceDeprecations: ['color-functions']
+            silenceDeprecations: ['color-functions', 'global-bg-border', 'global-builtin', 'if-function', 'import', 'map-uses-to-for']
         }
     }
   }
