@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Movie, Session } from '@/api/types.ts';
+import type { Movie } from '@/api/types.ts';
 import SessionCard from '../session/SessionCard.vue';
 import { useDictionariesStore } from '@/stores/dictionariesStore.ts';
 interface MovieCardProps {

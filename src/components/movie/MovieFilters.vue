@@ -1,7 +1,6 @@
 <script setup lang="ts">
 </script>
 <template>
-<div class="container">
     <div class="row justify-content-center">
         <div class="col-12 col-md-8 col-lg-5">
             <div class="card border-0">
@@ -53,5 +52,4 @@
             </div>
         </div>
     </div>
-</div>
 </template>
