@@ -1,250 +1,566 @@
 {
-    "seatCategories": [
-        { "id": "1", "name": "standart", "priceMiltiplier": 1.0 },
-        { "id": "2", "name": "comfort", "priceMiltiplier": 1.4 },
-        { "id": "3", "name": "premium", "priceMiltiplier": 1.8 }
-    ],
-
-    "genres": [
-        { "id": "1", "name": "Сай-фай" },
-        { "id": "2", "name": "Драма" },
-        { "id": "3", "name": "Комедия" },
-        { "id": "4", "name": "Триллер" },
-        { "id": "5", "name": "Приключения" }
-    ],
-
-    "actors": [
-        { "id": "1", "name": "Леонардо ДиКаприо" },
-        { "id": "2", "name": "Джозеф Гордон-Левитт" },
-        { "id": "3", "name": "Эллен Пейдж" },
-        { "id": "4", "name": "Хоакин Феникс" },
-        { "id": "5", "name": "Роберт Де Ниро" },
-        { "id": "6", "name": "Зази Битц" },
-        { "id": "7", "name": "Мэттью МакКонахи" },
-        { "id": "8", "name": "Энн Хэтэуэй" },
-        { "id": "9", "name": "Джессика Честейн" },
-        { "id": "10", "name": "Тимоти Шаламе" },
-        { "id": "11", "name": "Ребекка Фергюсон" },
-        { "id": "12", "name": "Оскар Айзек" },
-        { "id": "13", "name": "Рэйф Файнс" },
-        { "id": "14", "name": "Тони Револори" },
-        { "id": "15", "name": "Сирша Ронан" }
-    ],
-
-    "directors": [
-        { "id": "1", "name": "Кристофер Нолан" },
-        { "id": "2", "name": "Тодд Филлипс" },
-        { "id": "3", "name": "Дени Вильнёв" },
-        { "id": "4", "name": "Уэс Андерсон" }
-    ],
-
-    "ageRatings": [
-        { "id": "1", "name": "0+" },
-        { "id": "2", "name": "6+" },
-        { "id": "3", "name": "12+" },
-        { "id": "4", "name": "18+" }
-    ],
-
-    "movies": [
+  "seatCategories": [
+    {
+      "id": "1",
+      "name": "standart",
+      "priceMiltiplier": 1
+    },
+    {
+      "id": "2",
+      "name": "comfort",
+      "priceMiltiplier": 1.4
+    },
+    {
+      "id": "3",
+      "name": "premium",
+      "priceMiltiplier": 1.8
+    }
+  ],
+  "genres": [
+    {
+      "id": "1",
+      "name": "Сай-фай"
+    },
+    {
+      "id": "2",
+      "name": "Драма"
+    },
+    {
+      "id": "3",
+      "name": "Комедия"
+    },
+    {
+      "id": "4",
+      "name": "Триллер"
+    },
+    {
+      "id": "5",
+      "name": "Приключения"
+    }
+  ],
+  "actors": [
+    {
+      "id": "1",
+      "name": "Леонардо ДиКаприо"
+    },
+    {
+      "id": "2",
+      "name": "Джозеф Гордон-Левитт"
+    },
+    {
+      "id": "3",
+      "name": "Эллен Пейдж"
+    },
+    {
+      "id": "4",
+      "name": "Хоакин Феникс"
+    },
+    {
+      "id": "5",
+      "name": "Роберт Де Ниро"
+    },
+    {
+      "id": "6",
+      "name": "Зази Битц"
+    },
+    {
+      "id": "7",
+      "name": "Мэттью МакКонахи"
+    },
+    {
+      "id": "8",
+      "name": "Энн Хэтэуэй"
+    },
+    {
+      "id": "9",
+      "name": "Джессика Честейн"
+    },
+    {
+      "id": "10",
+      "name": "Тимоти Шаламе"
+    },
+    {
+      "id": "11",
+      "name": "Ребекка Фергюсон"
+    },
+    {
+      "id": "12",
+      "name": "Оскар Айзек"
+    },
+    {
+      "id": "13",
+      "name": "Рэйф Файнс"
+    },
+    {
+      "id": "14",
+      "name": "Тони Револори"
+    },
+    {
+      "id": "15",
+      "name": "Сирша Ронан"
+    }
+  ],
+  "directors": [
+    {
+      "id": "1",
+      "name": "Кристофер Нолан"
+    },
+    {
+      "id": "2",
+      "name": "Тодд Филлипс"
+    },
+    {
+      "id": "3",
+      "name": "Дени Вильнёв"
+    },
+    {
+      "id": "4",
+      "name": "Уэс Андерсон"
+    }
+  ],
+  "ageRatings": [
+    {
+      "id": "1",
+      "name": "0+"
+    },
+    {
+      "id": "2",
+      "name": "6+"
+    },
+    {
+      "id": "3",
+      "name": "12+"
+    },
+    {
+      "id": "4",
+      "name": "18+"
+    }
+  ],
+  "movies": [
+    {
+      "id": "1",
+      "title": "Начало",
+      "genreId": "1",
+      "directorId": "1",
+      "screenwriterIds": [
+        "1"
+      ],
+      "actorIds": [
+        "1",
+        "2",
+        "3"
+      ],
+      "ageRatingId": "4",
+      "synopsis": "Вор, крадущий секреты из снов, получает задание внедрить идею в разум бизнесмена. Но чем глубже он погружается, тем сильнее рискует потерять связь с реальностью.",
+      "trailerUrl": "/uploads/trailers/inception.mp4",
+      "posterUrl": "/uploads/posters/inception.webp"
+    },
+    {
+      "id": "2",
+      "title": "Джокер",
+      "genreId": "2",
+      "directorId": "2",
+      "screenwriterIds": [
+        "2",
+        "3"
+      ],
+      "actorIds": [
+        "4",
+        "5",
+        "6"
+      ],
+      "ageRatingId": "4",
+      "synopsis": "История становления одного из самых известных злодеев комиксов — от неудачливого комика до символа хаоса в Готэме.",
+      "trailerUrl": "/uploads/trailers/joker.mp4",
+      "posterUrl": "/uploads/posters/joker.webp"
+    },
+    {
+      "id": "3",
+      "title": "Интерстеллар",
+      "genreId": "1",
+      "directorId": "1",
+      "screenwriterIds": [
+        "4",
+        "1"
+      ],
+      "actorIds": [
+        "7",
+        "8",
+        "9"
+      ],
+      "ageRatingId": "3",
+      "synopsis": "Группа исследователей отправляется сквозь червоточину в поисках нового дома для человечества, пока Земля становится непригодной для жизни.",
+      "trailerUrl": "/uploads/trailers/interstellar.mp4",
+      "posterUrl": "/uploads/posters/interstellar.webp"
+    },
+    {
+      "id": "4",
+      "title": "Дюна",
+      "genreId": "1",
+      "directorId": "3",
+      "screenwriterIds": [
+        "5",
+        "3",
+        "6"
+      ],
+      "actorIds": [
+        "10",
+        "11",
+        "12"
+      ],
+      "ageRatingId": "3",
+      "synopsis": "Юный Пол Атрейдес вместе с семьёй прибывает на пустынную планету Арракис, чтобы взять под контроль добычу спайса — самого ценного вещества во вселенной.",
+      "trailerUrl": "/uploads/trailers/dune.mp4",
+      "posterUrl": "/uploads/posters/dune.webp"
+    },
+    {
+      "id": "5",
+      "title": "Отель Гранд Будапешт",
+      "genreId": "3",
+      "directorId": "4",
+      "screenwriterIds": [
+        "4"
+      ],
+      "actorIds": [
+        "13",
+        "14",
+        "15"
+      ],
+      "ageRatingId": "2",
+      "synopsis": "Консьерж легендарного отеля и его верный лобби-бой оказываются втянуты в историю с украденной картиной и семейным наследством.",
+      "trailerUrl": "/uploads/trailers/the_grand_budapest_hotel.mp4",
+      "posterUrl": "/uploads/posters/the_grand_budapest_hotel.webp"
+    }
+  ],
+  "halls": [
+    {
+      "id": "1",
+      "name": "Белый зал",
+      "rows": 5,
+      "seatsPerRow": 10,
+      "grid": [
+        [
+          2,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          null,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          null
+        ],
+        [
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          null
+        ],
+        [
+          null,
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Синий зал",
+      "rows": 6,
+      "seatsPerRow": 12,
+      "grid": [
+        [
+          null,
+          null,
+          2,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          null,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          null,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          null,
+          null,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          null
+        ],
+        [
+          null,
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Красный зал",
+      "rows": 4,
+      "seatsPerRow": 6,
+      "grid": [
+        [
+          null,
+          2,
+          2,
+          2,
+          2,
+          null
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          null,
+          null,
+          1,
+          1,
+          null,
+          null
+        ]
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "id": "1",
+      "movieId": "1",
+      "hallId": "1",
+      "datetime": "2026-12-07T18:00:00+04:00",
+      "basePrice": 400
+    },
+    {
+      "id": "2",
+      "movieId": "1",
+      "hallId": "2",
+      "datetime": "2026-12-07T21:30:00+04:00",
+      "basePrice": 450
+    },
+    {
+      "id": "3",
+      "movieId": "2",
+      "hallId": "1",
+      "datetime": "2026-12-07T19:00:00+04:00",
+      "basePrice": 400
+    },
+    {
+      "id": "4",
+      "movieId": "3",
+      "hallId": "2",
+      "datetime": "2026-12-08T20:00:00+04:00",
+      "basePrice": 500
+    },
+    {
+      "id": "5",
+      "movieId": "4",
+      "hallId": "3",
+      "datetime": "2026-12-09T18:30:00+04:00",
+      "basePrice": 700
+    },
+    {
+      "id": "6",
+      "movieId": "5",
+      "hallId": "1",
+      "datetime": "2026-12-11T16:00:00+04:00",
+      "basePrice": 350
+    },
+    {
+      "id": "7",
+      "movieId": "4",
+      "hallId": "2",
+      "datetime": "2026-12-13T21:00:00+04:00",
+      "basePrice": 500
+    }
+  ],
+  "orders": [
+    {
+      "id": "1",
+      "sessionId": "1",
+      "seats": [
         {
-            "id": "1",
-            "title": "Начало",
-            "genreId": "1",
-            "directorId": "1",
-            "screenwriterIds": ["1"],
-            "actorIds": ["1", "2", "3"],
-            "ageRatingId": "4",
-            "synopsis": "Вор, крадущий секреты из снов, получает задание внедрить идею в разум бизнесмена. Но чем глубже он погружается, тем сильнее рискует потерять связь с реальностью.",
-            "trailerUrl": "/uploads/trailers/inception.mp4",
-            "posterUrl": "/uploads/posters/inception.webp"
+          "row": 1,
+          "seat": 1,
+          "category": 2,
+          "price": 640
         },
         {
-            "id": "2",
-            "title": "Джокер",
-            "genreId": "2",
-            "directorId": "2",
-            "screenwriterIds": ["2", "3"],
-            "actorIds": ["4", "5", "6"],
-            "ageRatingId": "4",
-            "synopsis": "История становления одного из самых известных злодеев комиксов — от неудачливого комика до символа хаоса в Готэме.",
-            "trailerUrl": "/uploads/trailers/joker.mp4",
-            "posterUrl": "/uploads/posters/joker.webp"
-        },
-        {
-            "id": "3",
-            "title": "Интерстеллар",
-            "genreId": "1",
-            "directorId": "1",
-            "screenwriterIds": ["4", "1"],
-            "actorIds": ["7", "8", "9"],
-            "ageRatingId": "3",
-            "synopsis": "Группа исследователей отправляется сквозь червоточину в поисках нового дома для человечества, пока Земля становится непригодной для жизни.",
-            "trailerUrl": "/uploads/trailers/interstellar.mp4",
-            "posterUrl": "/uploads/posters/interstellar.webp"
-        },
-        {
-            "id": "4",
-            "title": "Дюна",
-            "genreId": "1",
-            "directorId": "3",
-            "screenwriterIds": ["5", "3", "6"],
-            "actorIds": ["10", "11", "12"],
-            "ageRatingId": "3",
-            "synopsis": "Юный Пол Атрейдес вместе с семьёй прибывает на пустынную планету Арракис, чтобы взять под контроль добычу спайса — самого ценного вещества во вселенной.",
-            "trailerUrl": "/uploads/trailers/the_grand_budapest_hotel.mp4",
-            "posterUrl": "/uploads/posters/the_grand_budapest_hotel.webp"
-        },
-        {
-            "id": "5",
-            "title": "Отель Гранд Будапешт",
-            "genreId": "3",
-            "directorId": "4",
-            "screenwriterIds": ["4"],
-            "actorIds": ["13", "14", "15"],
-            "ageRatingId": "2",
-            "synopsis": "Консьерж легендарного отеля и его верный лобби-бой оказываются втянуты в историю с украденной картиной и семейным наследством.",
-            "trailerUrl": "/uploads/trailers/the_grand_budapest_hotel.mp4",
-            "posterUrl": "/uploads/posters/the_grand_budapest_hotel.webp"
+          "row": 1,
+          "seat": 2,
+          "category": 2,
+          "price": 640
         }
-    ],
-
-    "halls": [
+      ],
+      "total": 1280,
+      "customer": {
+        "name": "Иван Петров",
+        "email": "ivan@example.com",
+        "phone": "+79001234567"
+      },
+      "createdAt": "2026-11-08T10:15:00"
+    },
+    {
+      "id": "2",
+      "sessionId": "2",
+      "seats": [
         {
-            "id": "1",
-            "name": "Белый зал",
-            "rows": 5,
-            "seatsPerRow": 10,
-            "grid": [
-                [2, 2, 1, 0, 0, 0, 0, 1, 2, 2],
-                [2, 1, 1, 0, 0, 0, 0, 1, 1, 2],
-                [null, 1, 0, 0, 0, 0, 0, 0, 1, null],
-                [null, 0, 0, 0, 0, 0, 0, 0, 0, null],
-                [null, null, 0, 0, 0, 0, 0, 0, null, null]
-            ]
-        },
-        {
-            "id": "2",
-            "name": "Синий зал",
-            "rows": 6,
-            "seatsPerRow": 12,
-            "grid": [
-                [null, null, 2, 2, 1, 0, 0, 0, 0, 1, 2, 2],
-                [null, 2, 2, 1, 1, 0, 0, 0, 0, 1, 1, 2],
-                [null, 2, 1, 1, 0, 0, 0, 0, 0, 0, 1, 2],
-                [null, null, 1, 0, 0, 0, 0, 0, 0, 0, 1, null],
-                [null, null, 0, 0, 0, 0, 0, 0, 0, 0, 0, null],
-                [null, null, null, 0, 0, 0, 0, 0, 0, null, null, null]
-            ]
-        },
-        {
-            "id": "3",
-            "name": "Красный зал",
-            "rows": 4,
-            "seatsPerRow": 6,
-            "grid": [
-                [null, 2, 2, 2, 2, null],
-                [2, 2, 2, 2, 2, 2],
-                [1, 1, 1, 1, 1, 1],
-                [null, null, 1, 1, null, null]
-            ]
+          "row": 3,
+          "seat": 5,
+          "category": 0,
+          "price": 450
         }
-    ],
-
-    "sessions": [
+      ],
+      "total": 450,
+      "customer": {
+        "name": "Анна Смирнова",
+        "email": "anna@example.com",
+        "phone": "+79007654321"
+      },
+      "createdAt": "2026-11-08T11:40:00"
+    },
+    {
+      "id": "3",
+      "sessionId": "1",
+      "seats": [
         {
-            "id": "1",
-            "movieId": "1",
-            "hallId": "1",
-            "datetime": "2026-11-10T18:00:00",
-            "basePrice": 400
+          "row": 3,
+          "seat": 3,
+          "category": 0,
+          "price": 400
         },
         {
-            "id": "2",
-            "movieId": "1",
-            "hallId": "2",
-            "datetime": "2026-11-10T21:30:00",
-            "basePrice": 450
+          "row": 3,
+          "seat": 4,
+          "category": 0,
+          "price": 400
         },
         {
-            "id": "3",
-            "movieId": "2",
-            "hallId": "1",
-            "datetime": "2026-11-11T19:00:00",
-            "basePrice": 400
-        },
-        {
-            "id": "4",
-            "movieId": "3",
-            "hallId": "2",
-            "datetime": "2026-11-11T20:00:00",
-            "basePrice": 500
-        },
-        {
-            "id": "5",
-            "movieId": "4",
-            "hallId": "3",
-            "datetime": "2026-11-12T18:30:00",
-            "basePrice": 700
-        },
-        {
-            "id": "6",
-            "movieId": "5",
-            "hallId": "1",
-            "datetime": "2026-11-12T16:00:00",
-            "basePrice": 350
-        },
-        {
-            "id": "7",
-            "movieId": "4",
-            "hallId": "2",
-            "datetime": "2026-11-13T21:00:00",
-            "basePrice": 500
+          "row": 3,
+          "seat": 5,
+          "category": 0,
+          "price": 400
         }
-    ],
-
-    "orders": [
-        {
-            "id": "1",
-            "sessionId": "1",
-            "seats": [
-                { "row": 1, "seat": 1, "category": 2, "price": 640 },
-                { "row": 1, "seat": 2, "category": 2, "price": 640 }
-            ],
-            "total": 1280,
-            "customer": {
-                "name": "Иван Петров",
-                "email": "ivan@example.com",
-                "phone": "+79001234567"
-            },
-            "createdAt": "2026-11-08T10:15:00"
-        },
-        {
-            "id": "2",
-            "sessionId": "2",
-            "seats": [{ "row": 3, "seat": 5, "category": 0, "price": 450 }],
-            "total": 450,
-            "customer": {
-                "name": "Анна Смирнова",
-                "email": "anna@example.com",
-                "phone": "+79007654321"
-            },
-            "createdAt": "2026-11-08T11:40:00"
-        },
-        {
-            "id": "3",
-            "sessionId": "1",
-            "seats": [
-                { "row": 3, "seat": 3, "category": 0, "price": 400 },
-                { "row": 3, "seat": 4, "category": 0, "price": 400 },
-                { "row": 3, "seat": 5, "category": 0, "price": 400 }
-            ],
-            "total": 1200,
-            "customer": {
-                "name": "Сергей Иванов",
-                "email": "sergey@example.com",
-                "phone": "+79005553322"
-            },
-            "createdAt": "2026-11-08T12:20:00"
-        }
-    ]
+      ],
+      "total": 1200,
+      "customer": {
+        "name": "Сергей Иванов",
+        "email": "sergey@example.com",
+        "phone": "+79005553322"
+      },
+      "createdAt": "2026-11-08T12:20:00"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
