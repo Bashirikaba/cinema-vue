@@ -1,3 +1,4 @@
+import { dayRange } from "@/utils/datetime";
 import { api, handleApiError } from "./client";
 import {
     EntitiesEnum,
@@ -34,6 +35,17 @@ export async function getSessionsByMovie(movieId: string): Promise<Session[]> {
 export async function getSessionsByHall(hallId: string): Promise<Session[]> {
     try {
         const { data } = await api.get<Session[]>(`${EntitiesEnum.halls}/${hallId}/${EntitiesEnum.sessions}`);
+        return data;
+    } catch (error) {
+        handleApiError(error, "getSessionsByHall");
+    }
+}
+
+export async function getSessionsByDate(date: string): Promise<Session[]> {
+    const range = dayRange(date)
+    const condition = `datetime_gte=${range.from}&datetime_lte=${range.to}`
+    try {
+        const { data } = await api.get<Session[]>(`${EntitiesEnum.sessions}?${condition}`);
         return data;
     } catch (error) {
         handleApiError(error, "getSessionsByHall");
