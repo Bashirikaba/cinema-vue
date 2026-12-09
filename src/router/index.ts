@@ -7,8 +7,11 @@ const router = createRouter({
             path: "/",
             component: async () => await import("../views/HomeView.vue"),
         },
+        {
+            path: "/search",
+            component: async () => await import("../views/SearchView.vue"),
+        },
     ],
 });
 
 export default router;
-

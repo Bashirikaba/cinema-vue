@@ -1,54 +1,62 @@
 <script setup lang="ts">
+import type { Dictionary, MovieFiltersValue } from '@/api/types'
+import { useDictionariesStore } from '@/stores/dictionariesStore'
+
+const model = defineModel<MovieFiltersValue>({ required: true })
+
+const dictionaries = useDictionariesStore()
+const genres: Dictionary[] = [...dictionaries.genres.values()]
+const ageRatings: Dictionary[] = [...dictionaries.ageRatings.values()]
+
+let timer: number | null = null
+
+function update(patch: Partial<MovieFiltersValue>) {
+    model.value = { ...model.value, ...patch }
+}
+
+function onTitleInput(e: Event) {
+    if (timer) clearTimeout(timer)
+    timer = setTimeout(() => { update({ title: (e.target as HTMLInputElement).value.trim() }) }, 400)
+}
+
+function onGenreChange(e: Event) {
+    update({ genreId: (e.target as HTMLSelectElement).value })
+}
+
+function onAgeRatingChange(e: Event) {
+    update({ ageRatingId: (e.target as HTMLSelectElement).value })
+}
+
+function reset() {
+    model.value = { title: undefined, genreId: undefined, ageRatingId: undefined }
+}
 </script>
+
 <template>
-    <div class="row justify-content-center">
-        <div class="col-12 col-md-8 col-lg-5">
-            <div class="card border-0">
-                <div class="card-body px-3 py-0">
+    <div class="d-flex justify-content-center">
+        <div class="col-12 col-lg-5">
+            <div class="d-flex flex-column gap-2">
+                <input :value="model.title" type="text" class="form-control" id="movie-title"
+                    placeholder="Введите название фильма" @input="onTitleInput">
 
-                    <div class="mb-2">
-                        <input type="text" class="form-control" id="movie-title"
-                               placeholder="Введите название фильма">
+                <div class="d-flex gap-2 flex-column flex-sm-row">
+                    <div class="flex-grow-1">
+                        <select :value="model.genreId" class="form-select" @change="onGenreChange">
+                            <option value="" disabled>Выберите жанр</option>
+                            <option v-for="g in genres" :key="g.id" :value="g.id">{{ g.name }}</option>
+                        </select>
                     </div>
-
-                    <div class="row g-2">
-                        <div class="col-12 col-md-6">
-                            <div class="input-group input-group-sm">
-                                <select name="ages" id="movie-genre-select" class="form-select p-2">
-                                    <option value="">Выберите жанр</option>
-                                    <option value="action">Боевик</option>
-                                    <option value="comedy">Комедия</option>
-                                    <option value="drama">Драма</option>
-                                    <option value="fantasy">Фантастика</option>
-                                    <option value="horror">Ужасы</option>
-                                </select>
-
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-md-6">
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="btn-group btn-group-sm flex-grow-1" role="group"
-                                     aria-label="Возрастной рейтинг" id="movie-ages-group">
-                                    <input type="radio" class="btn-check" name="movie-ages" id="movie-ages-0" autocomplete="off">
-                                    <label class="btn btn-outline-primary" for="movie-ages-0">0+</label>
-
-                                    <input type="radio" class="btn-check" name="movie-ages" id="movie-ages-6" autocomplete="off">
-                                    <label class="btn btn-outline-primary" for="movie-ages-6">6+</label>
-
-                                    <input type="radio" class="btn-check" name="movie-ages" id="movie-ages-12" autocomplete="off">
-                                    <label class="btn btn-outline-primary" for="movie-ages-12">12+</label>
-
-                                    <input type="radio" class="btn-check" name="movie-ages" id="movie-ages-18" autocomplete="off">
-                                    <label class="btn btn-outline-primary" for="movie-ages-18">18+</label>
-                                </div>
-                            </div>
-                        </div>
-
-                        <button class="btn btn-secondary">Сбросить фильтры</button>
+                    <div class="flex-grow-1">
+                        <select :value="model.ageRatingId" class="form-select" @change="onAgeRatingChange">
+                            <option value="" disabled>Выберите рейтинг</option>
+                            <option v-for="a in ageRatings" :key="a.id" :value="a.id">{{ a.name }}</option>
+                        </select>
                     </div>
-
                 </div>
+
+                <button type="button" class="btn btn-secondary" @click="reset">
+                    Сбросить фильтры
+                </button>
             </div>
         </div>
     </div>
