@@ -2,10 +2,7 @@ import { getSeatCategories, getHalls, getDictionary } from "@/api/dictionaries";
 import {
     type SeatCategory,
     type Hall,
-    type Genre,
-    type Actor,
-    type Director,
-    type AgeRating,
+    type Dictionary,
     EntitiesEnum,
 } from "@/api/types";
 import { defineStore } from "pinia";
@@ -14,10 +11,10 @@ import { ref } from "vue";
 export const useDictionariesStore = defineStore("dictionaries", () => {
     const seatCategories = ref<Map<string, SeatCategory>>(new Map());
     const halls = ref<Map<string, Hall>>(new Map());
-    const genres = ref<Map<string, Genre>>(new Map());
-    const actors = ref<Map<string, Actor>>(new Map());
-    const directors = ref<Map<string, Director>>(new Map());
-    const ageRatings = ref<Map<string, AgeRating>>(new Map());
+    const genres = ref<Map<string, Dictionary>>(new Map());
+    const actors = ref<Map<string, Dictionary>>(new Map());
+    const directors = ref<Map<string, Dictionary>>(new Map());
+    const ageRatings = ref<Map<string, Dictionary>>(new Map());
 
     const toMap = <T extends { id: string }>(items: T[]): Map<string, T> =>
         new Map(items.map((item) => [item.id, item]));
@@ -47,20 +44,13 @@ export const useDictionariesStore = defineStore("dictionaries", () => {
         ageRatings.value = toMap(ageRatingsData);
     }
 
-    const getSeatCategoryById = (id: string) => seatCategories.value.get(id);
-    const getHallById = (id: string) => halls.value.get(id);
-    const getGenreById = (id: string) => genres.value.get(id);
-    const getActorByIds = (id: string) => actors.value.get(id);
-    const getDirectorById = (id: string) => directors.value.get(id);
-    const getAgeRatingById = (id: string) => ageRatings.value.get(id);
-
     return {
         loadDictionaries,
-        getSeatCategoryById,
-        getHallById,
-        getGenreById,
-        getActorByIds,
-        getDirectorById,
-        getAgeRatingById,
+        seatCategories,
+        halls,
+        genres,
+        actors,
+        directors,
+        ageRatings,
     };
 });

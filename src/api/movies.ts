@@ -1,12 +1,11 @@
 import { api, handleApiError } from "./client";
-import {
-    EntitiesEnum,
-    type Movie,
-} from "./types";
+import { EntitiesEnum, type Movie, type MovieFiltersValue } from "./types";
 
 export async function getMovies(): Promise<Movie[]> {
     try {
-        const { data } = await api.get<Movie[]>(`${EntitiesEnum.movies}`);
+        const { data } = await api.get<Movie[]>(
+            `${EntitiesEnum.movies}?_embed=${EntitiesEnum.sessions}`,
+        );
         return data;
     } catch (error) {
         handleApiError(error, "getMovies");
@@ -23,47 +22,27 @@ export async function getMovieById(id: string[]): Promise<Movie> {
 }
 
 export async function getMoviesByIds(ids: string[]): Promise<Movie[]> {
-    const condition = ids.map(id => `id=${id}`).join('&')
+    const condition = ids.map((id) => `id=${id}`).join("&");
     try {
-        const { data } = await api.get<Movie[]>(`${EntitiesEnum.movies}?${condition}`);
+        const { data } = await api.get<Movie[]>(
+            `${EntitiesEnum.movies}?${condition}`,
+        );
         return data;
     } catch (error) {
-        handleApiError(error, "getMovieById");
+        handleApiError(error, "getMovieByIds");
     }
 }
 
-export async function getMoviesByGenre(genreId: string): Promise<Movie[]> {
+export async function getMoviesByFilters(filters: MovieFiltersValue) {
+    let partials: string[] = [];
+    if (filters.ageRatingId) partials.push(`ageRatingId=${filters.ageRatingId}`);
+    if (filters.genreId) partials.push(`genreId=${filters.genreId}`);
+    if (filters.title) partials.push(`title_like=${filters.title}`);
+    const fullCondition = '&' + partials.join("&");
     try {
-        const { data } = await api.get<Movie[]>(`${EntitiesEnum.genres}/${genreId}/${EntitiesEnum.movies}`);
+        const { data } = await api.get<Movie[]>(`${EntitiesEnum.movies}`);
         return data;
     } catch (error) {
-        handleApiError(error, "getMoviesByGenre");
-    }
-}
-
-export async function getMoviesByDirector(directorId: string): Promise<Movie[]> {
-    try {
-        const { data } = await api.get<Movie[]>(`${EntitiesEnum.directors}/${directorId}/${EntitiesEnum.movies}`);
-        return data;
-    } catch (error) {
-        handleApiError(error, "getMoviesByDirector");
-    }
-}
-
-export async function getMoviesByActor(actorId: string): Promise<Movie[]> {
-    try {
-        const { data } = await api.get<Movie[]>(`${EntitiesEnum.actors}/${actorId}/${EntitiesEnum.movies}`);
-        return data;
-    } catch (error) {
-        handleApiError(error, "getMoviesByActor");
-    }
-}
-
-export async function getMoviesByAgeRating(ageRatingId: string): Promise<Movie[]> {
-    try {
-        const { data } = await api.get<Movie[]>(`${EntitiesEnum.ageRatings}/${ageRatingId}/${EntitiesEnum.movies}`);
-        return data;
-    } catch (error) {
-        handleApiError(error, "getMoviesByAgeRating");
+        handleApiError(error, "getMovieByFilters");
     }
 }

@@ -1,4 +1,4 @@
-import { dayRange } from "@/utils/datetime";
+import { dayRange, todayIso } from "@/utils/datetime";
 import { api, handleApiError } from "./client";
 import {
     EntitiesEnum,
@@ -7,7 +7,7 @@ import {
 
 export async function getSessions(): Promise<Session[]> {
     try {
-        const { data } = await api.get<Session[]>(`${EntitiesEnum.sessions}`);
+        const { data } = await api.get<Session[]>(`${EntitiesEnum.sessions}?datetime_gte=${todayIso()}`);
         return data;
     } catch (error) {
         handleApiError(error, "getSessions");

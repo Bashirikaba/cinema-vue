@@ -9,9 +9,9 @@ interface MovieCardProps {
 const props = defineProps<MovieCardProps>()
 const dictionaries = useDictionariesStore()
 
-const ageRating = dictionaries.getAgeRatingById(props.movie.ageRatingId)?.name
-const genre = dictionaries.getGenreById(props.movie.genreId)?.name
-const director = dictionaries.getDirectorById(props.movie.directorId)?.name
+const ageRating = dictionaries.ageRatings.get(props.movie.ageRatingId)?.name
+const genre = dictionaries.genres.get(props.movie.genreId)?.name
+const director = dictionaries.directors.get(props.movie.directorId)?.name
 </script>
 <template>
     <div>

@@ -9,7 +9,7 @@ session: Session
 const props = defineProps<SessionCardProps>()
 const dictionaries = useDictionariesStore()
 
-const hallName = dictionaries.getHallById(props.session.hallId)?.name
+const hallName = dictionaries.halls.get(props.session.hallId)?.name
 const time = new Date(props.session.datetime).toLocaleTimeString().substring(0,5)
 
 </script>

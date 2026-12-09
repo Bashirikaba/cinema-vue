@@ -16,11 +16,6 @@ export interface Dictionary {
     name: string;
 }
 
-export type Genre = Dictionary;
-export type Director = Dictionary;
-export type Actor = Dictionary;
-export type AgeRating = Dictionary;
-
 export interface SeatCategory {
     id:string
     name: string;
@@ -77,6 +72,12 @@ export interface Order {
     total: number;
     customer: Customer;
     createdAt: string;
+}
+
+export interface MovieFiltersValue {
+    title?: string
+    genreId?: string 
+    ageRatingId?: string 
 }
 
 export enum EntitiesEnum {

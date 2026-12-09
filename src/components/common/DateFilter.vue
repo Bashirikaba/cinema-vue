@@ -9,12 +9,12 @@ interface DateFilterProps {
 }
 
 const props = defineProps<DateFilterProps>()
-const emit = defineEmits<{ (e: 'update:modelValue', date: string): void }>()
+const emit = defineEmits<{ (e: 'update:modelValue', value: string): void }>()
 
 const today = todayIso()
 
 // Формирование дней к отображению на кнопки 
-const weekDates = computed<WeekDate[]>(() =>
+const weekDates = computed<WeekDate[]>(() => 
     props.days.map(iso => {
         const dayMonth = dayAndMonth(iso)
         let label: string
