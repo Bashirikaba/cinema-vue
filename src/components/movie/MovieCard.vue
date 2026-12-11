@@ -31,9 +31,10 @@ const director = dictionaries.directors.get(props.movie.directorId)?.name
                         <span>{{ director }}</span>
                     </p>
                 </div>
-                <div class="d-flex gap-3 overflow-x-scroll scroll-hidden mt-auto">
+                <div v-if="movie.sessions.length > 0" class="d-flex gap-3 overflow-x-scroll scroll-hidden mt-auto">
                     <session-card v-for="session in movie.sessions" :key="session.id" :session="session"></session-card>
                 </div>
+                <div v-else class="border rounded-3 p-2 mt-auto">нет сессий</div>
             </div>
         </div>
     </div>
