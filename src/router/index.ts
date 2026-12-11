@@ -4,13 +4,15 @@ const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
     routes: [
         {
-            path: "/",
-            component: async () => await import("../views/HomeView.vue"),
+            path:'/',
+            redirect: '/sessions'
         },
         {
-            path: "/search",
-            component: async () => await import("../views/SearchView.vue"),
+            path: "/sessions",
+            name: 'sessions',
+            component: async () => await import("../views/SessionsView.vue"),
         },
+
     ],
 });
 

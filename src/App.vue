@@ -8,12 +8,12 @@ const router = useRouter()
     <div class="d-grid min-vh-100" style="grid-template-rows: auto 1fr auto; min-width: 0;">
         <header class="sticky-top px-5 bg-body">
             <div class="d-flex align-items-end justify-content-between py-3 lh-sm">
-                <button class="btn btn-link p-0 company-name" @click="router.push('/')">CINEMA-VUE</button>
+                <button class="btn btn-link p-0 company-name" @click="router.push('/sessions')">CINEMA-VUE</button>
                 <div>
-                    <button v-if="router.currentRoute.value.path !== '/search'"
-                        class="btn btn-sm btn-outline-secondary text-light" @click="router.push('/search')">
+                    <button v-if="router.currentRoute.value.path !== '/movies'"
+                        class="btn btn-sm btn-outline-secondary text-light" @click="router.push('/movies')">
                         <i class="bi bi-search me-2"></i>Все фильмы</button>
-                    <button v-else class="btn btn-sm btn-outline-secondary text-light" @click="router.push('/')">
+                    <button v-else class="btn btn-sm btn-outline-secondary text-light" @click="router.push('/sessions')">
                        <i class="bi bi-calendar me-2"></i>Сеансы по дням</button>
                 </div>
             </div>
