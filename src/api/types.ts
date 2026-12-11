@@ -78,6 +78,7 @@ export interface MovieFiltersValue {
     title?: string
     genreId?: string 
     ageRatingId?: string 
+    date?: string
 }
 
 export enum EntitiesEnum {

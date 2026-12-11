@@ -6,8 +6,10 @@ import {
 } from "./types";
 
 export async function getSessions(): Promise<Session[]> {
+    const condition = `datetime_gte=${todayIso()}`
+    const sortExpr = `_sort=datetime&_order=asc`
     try {
-        const { data } = await api.get<Session[]>(`${EntitiesEnum.sessions}?datetime_gte=${todayIso()}`);
+        const { data } = await api.get<Session[]>(`${EntitiesEnum.sessions}?${condition}&${sortExpr}`);
         return data;
     } catch (error) {
         handleApiError(error, "getSessions");

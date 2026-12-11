@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Dictionary, MovieFiltersValue } from '@/api/types'
 import { useDictionariesStore } from '@/stores/dictionariesStore'
+import DateFilter from '../common/DateFilter.vue';
 
 const model = defineModel<MovieFiltersValue>({ required: true })
 
@@ -28,7 +29,7 @@ function onAgeRatingChange(e: Event) {
 }
 
 function reset() {
-    model.value = { title: undefined, genreId: undefined, ageRatingId: undefined }
+    model.value = { title: undefined, genreId: undefined, ageRatingId: undefined, date: undefined }
 }
 </script>
 
@@ -53,6 +54,8 @@ function reset() {
                         </select>
                     </div>
                 </div>
+
+                <date-filter v-model="model.date"  @update:model-value="(iso) => update({ date: iso })"></date-filter>
 
                 <button type="button" class="btn btn-secondary" @click="reset">
                     Сбросить фильтры

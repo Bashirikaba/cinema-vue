@@ -33,14 +33,15 @@ export async function getMoviesByIds(ids: string[]): Promise<Movie[]> {
     }
 }
 
-export async function getMoviesByFilters(filters: MovieFiltersValue) {
+export async function getMoviesByFilters(filters: MovieFiltersValue, ids?: string[]) {
     let partials: string[] = [];
     if (filters.ageRatingId) partials.push(`ageRatingId=${filters.ageRatingId}`);
     if (filters.genreId) partials.push(`genreId=${filters.genreId}`);
     if (filters.title) partials.push(`title_like=${filters.title}`);
+    if (filters.date && ids) partials.push(ids.map((id) => `id=${id}`).join("&"));
     const fullCondition = '&' + partials.join("&");
     try {
-        const { data } = await api.get<Movie[]>(`${EntitiesEnum.movies}`);
+        const { data } = await api.get<Movie[]>(`${EntitiesEnum.movies}?${fullCondition}`);
         return data;
     } catch (error) {
         handleApiError(error, "getMovieByFilters");
